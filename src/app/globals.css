@@ -1,26 +1,235 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-canvas: #f4f7fb;
+  --ink: #0f1b2d;
+  --muted: #3d4d63;
+  --accent-blue: #1f43d1;
+  --accent-blue-hover: #16328f;
+  --bright-blue: #4f76ff;
+  --band-light-blue: #e3eafb;
+  --border-subtle: #d5deea;
+  --white: #ffffff;
+
+  --navy: #0f1b2d;
+  --navy-card: #18283f;
+  --navy-chip: #26395a;
+  --navy-line: #2b3d5c;
+  --navy-muted: #c4d0e2;
+  --navy-subtle: #a9b8ce;
+
+  --amber: #f2a93b;
+  --amber-hover: #f5b95c;
+
+  --radius-button: 6px;
+  --radius-card: 12px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--bg-canvas);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent-blue);
+  --color-accent-hover: var(--accent-blue-hover);
+  --color-bright-blue: var(--bright-blue);
+  --color-band-light: var(--band-light-blue);
+  --color-border: var(--border-subtle);
+  --color-surface: var(--white);
+
+  --color-navy: var(--navy);
+  --color-navy-card: var(--navy-card);
+  --color-navy-chip: var(--navy-chip);
+  --color-navy-line: var(--navy-line);
+  --color-navy-muted: var(--navy-muted);
+  --color-navy-subtle: var(--navy-subtle);
+  --color-amber: var(--amber);
+  --color-amber-hover: var(--amber-hover);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-button: 6px;
+  --radius-card: 12px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Soft pointer-following amber glow in hero */
+.hero-amber-glow {
+  background: radial-gradient(
+    480px circle at var(--glow-x, 72%) var(--glow-y, 42%),
+    rgba(242, 169, 59, 0.14),
+    rgba(31, 67, 209, 0.06) 45%,
+    transparent 72%
+  );
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .hero-amber-glow {
+    background: radial-gradient(
+      480px circle at 72% 42%,
+      rgba(242, 169, 59, 0.1),
+      rgba(31, 67, 209, 0.05) 45%,
+      transparent 72%
+    );
+  }
+}
+
+/* Visible, accessible keyboard focus */
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+/* Hero orbital system animations */
+@keyframes orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.orbit-rotator {
+  transform-box: view-box;
+  transform-origin: 240px 240px;
+}
+
+.orbit-1 {
+  animation: orbit-cw 22s linear infinite;
+}
+
+.orbit-2 {
+  animation: orbit-ccw 34s linear infinite;
+}
+
+.orbit-3 {
+  animation: orbit-cw 48s linear infinite;
+}
+
+.orbit-4 {
+  animation: orbit-ccw 64s linear infinite;
+}
+
+/* Tech stack infinite horizontal marquee */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 36s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track,
+.marquee-wrapper:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Reveal-on-scroll (16px rise + fade, once) */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle pointer tilt for new interactive cards */
+.tilt-card {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Service card 6px lift */
+.card-lift {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-6px);
+}
+
+/* Disable all motion under prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .orbit-1,
+  .orbit-2,
+  .orbit-3,
+  .orbit-4,
+  .marquee-track {
+    animation: none !important;
+  }
+
+  .marquee-track {
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .marquee-duplicate {
+    display: none;
+  }
+
+  .card-lift {
+    transition: none !important;
+  }
+
+  .card-lift:hover {
+    transform: none !important;
+  }
+
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .tilt-card {
+    transform: none !important;
+    transition: none !important;
+  }
 }

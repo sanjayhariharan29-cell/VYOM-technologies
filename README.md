@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vyom Technology
 
-## Getting Started
+Company website for **Vyom Technology** — a full-stack web development studio built around the brand idea *"Software with no ceiling."*
 
-First, run the development server:
+## Stack
+
+- **Framework:** Next.js (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS v4 with CSS custom properties in `src/app/globals.css`
+- **Typography:** `Space Grotesk` (500, 600, 700) and `Inter` (400, 500, 600) via `next/font/google`
+- **Visuals:** Pure CSS and inline SVG (no external image assets or animation libraries)
+
+## Project Structure
+
+```text
+src/
+├── app/
+│   ├── api/contact/route.ts   # POST handler with validation & server logging
+│   ├── globals.css            # Design tokens, orbit/marquee motion & reduced-motion rules
+│   ├── layout.tsx             # Fonts, page metadata & Open Graph tags
+│   └── page.tsx               # Single-page composition
+├── components/
+│   ├── ContactSection.tsx     # Contact details & interactive form
+│   ├── Footer.tsx             # Site footer
+│   ├── HeroSection.tsx        # Top navigation, headline & animated concentric orbit SVG
+│   ├── Logo.tsx               # Horizon circle SVG mark + wordmark
+│   ├── ProcessSection.tsx     # 5-stage delivery timeline
+│   ├── ServicesSection.tsx    # Staggered bento grid of studio capabilities
+│   ├── TechStrip.tsx          # Seamless horizontal marquee of core technologies
+│   └── WorkSection.tsx        # Selected work cards with CSS-block UI previews
+└── data/
+    ├── content.ts             # All site copy and configuration
+    └── projects.ts            # Selected work project placeholders
+```
+
+## Customization Before Launch
+
+Replace bracketed `[PLACEHOLDER]` copy in:
+
+- `src/data/content.ts` (`[YOUR REPLY TIME]`, `[YOUR_EMAIL@VYOMTECH.COM]`, `[YOUR PHONE NUMBER]`)
+- `src/data/projects.ts` (client names, project titles, descriptions, and stack items)
+- `src/app/api/contact/route.ts` (connect your preferred email provider at the `TODO` comment and update the reply-time message)
+
+## Running Locally
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Verification
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run linting and a production build check:
 
-## Learn More
+```bash
+npm run lint
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Deploying
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Push this repository to GitHub, GitLab, or Bitbucket.
+2. Import the project in Vercel; Next.js is detected automatically.
+3. Add any email provider environment variables once you wire up `src/app/api/contact/route.ts`.
+4. Deploy.
 
-## Deploy on Vercel
+### Node.js / Docker Host
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run build
+npm run start
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The app serves on port `3000` by default (`PORT` environment variable supported).
